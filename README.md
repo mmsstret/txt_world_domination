@@ -1,6 +1,6 @@
-# AIPIC（あいぴく）
+# redribbon
 
-[AIPIC](https://www.aipic.app) は、[supabase](https://supabase.com/)と、[cloudflareR2]
+[redribbon](https://www.redribbon.app) は、[supabase](https://supabase.com/)と、[cloudflareR2]
 
 ## Getting Started
 
