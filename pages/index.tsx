@@ -6,18 +6,6 @@ import { userInfoContext } from "../context/userInfoContext";
 import useSWR from "swr";
 import Link from "next/link";
 
-export async function getStaticProps() {
-  const { data } = await supabaseClient
-    .from("images")
-    .select("*")
-    .order("created_at");
-  return {
-    props: {
-      images: data,
-    },
-  };
-}
-
 function cn(...classes: string[]) {
   return classes.filter(Boolean).join(" ");
 }
