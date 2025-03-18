@@ -48,29 +48,17 @@ const Upload = async (req: any, res: NextApiResponse) => {
         });
       });
 
-
       let { name, type, file } = body;
 
-      const uploadParams: PutObjectCommandInput = {
-          Bucket: process.env.CLOUDFLARE_R2_BUCKET_NAME as string,
-          Key: `${name}.png`,
-          Body: file.buffer,
-          ContentType: type
-      };
+      const data = await r2.send(new PutObjectCommand({
+        Bucket: process.env.CLOUDFLARE_R2_BUCKET_NAME as string,
+        Key: `images/${name}.png`,
+        Body: file.buffer,
+        ContentType: type
+      }));
 
-      const cmd = new PutObjectCommand(uploadParams);
-      const digest = md5(file);
+      return res.status(201).json({url: `https://pub-25066e52684e449b90f5170d93e6c396.r2.dev/images/${name}.png` });
 
-      cmd.middlewareStack.add((next) => async (args: any) => {
-          args.request.headers['if-none-match'] = `"${digest}"`;
-          return await next(args);
-      }, {
-          step: 'build',
-          name: 'addETag'
-      })
-
-      const data = await r2.send(cmd);
-      return res.status(201).json({url: `https://pub-25066e52684e449b90f5170d93e6c396.r2.dev/${name}.png` });
     } catch (err) {
       if (err.hasOwnProperty('$metadata')) {
           console.error(`Error - Status Code: ${err.$metadata.httpStatusCode} - ${err.message}`);
