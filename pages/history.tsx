@@ -1,24 +1,18 @@
 import Image from "next/image";
 import React, { useState, useEffect, useContext } from "react";
 import Header from "../components/header/header";
-import { userInfoContext } from "../context/userInfoContext";
-import useSWR from "swr";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { withPageAuth } from "@supabase/auth-helpers-nextjs";
 
 function cn(...classes: string[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-const fetcher = (url) => fetch(url).then((r) => r.json());
+export const getServerSideProps = withPageAuth({ redirectTo: "/" });
 
 export default function App() {
   const [data, setdata] = useState<any[]>([])
-  var ctx = useContext(userInfoContext);
-  var access_limit = ""
-  if (ctx.UserInfo !== null) {
-    access_limit = "?" + new URLSearchParams(ctx.UserInfo.access_limit).toString()
-  }
 
   useEffect(() => {
     if(localStorage.getItem("history") !== null){
