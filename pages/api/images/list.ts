@@ -11,7 +11,7 @@ const getImageList = async (req: NextApiRequest, res: NextApiResponse) => {
   const { data, error } = await supabaseClient
     .from("images")
     .select(`*, author: user_id(name, avatar_url, uid), likes: likes(id, user_id)`)
-    .order("created_at")
+    .order("created_at", { ascending: false })
     .filter("age_limit", "in", filter);
 
   if (error) return res.status(401).json({ error: error.message });
