@@ -8,6 +8,7 @@ import SkeletonImage from "../components/common/SkeltonImage"
 import { ArrowUpIcon } from "@heroicons/react/24/solid";
 import { supabaseClient } from "@supabase/auth-helpers-nextjs";
 import { useRouter } from "next/router";
+import Link from "next/link";
 
 const fetcher = (url) => fetch(url).then((r) => r.json());
 
@@ -37,7 +38,7 @@ export default function App() {
 
 
   const { data, error } = useSWR(
-    "../api/images/list" + access_limit,
+    "../api/images/list10" + access_limit,
      fetcher,
      {
         fallbackData: []
@@ -68,8 +69,8 @@ export default function App() {
       <Header></Header>
       {follows !== "()" &&
       <div>   
-        <div className="mx-auto max-w-7xl p-6 sm:px-12">
-          <div className="mt-6 text-2xl font-semibold">
+        <div className="mx-auto max-w-7xl py-8 px-4 sm:px-10">
+          <div className="mt-6 text-xl font-semibold">
             フォローユーザーの作品
           </div>
         </div>
@@ -82,12 +83,19 @@ export default function App() {
         </div>
       </div>
       }
-      <div className="mx-auto max-w-7xl p-6 sm:px-12">
-        <div className="mt-6 text-2xl font-semibold">
-          新着
+      <div className="mx-auto max-w-7xl py-8 px-4 sm:px-10">
+        <div className="mt-6 w-full flex flex-row justify-between">
+          <div className="text-xl font-semibold">
+            新着
+          </div>
+          <a className="text-sky-600">
+            <Link href="/new">
+              すべて見る
+            </Link>
+          </a>
         </div>
       </div>
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+      <div className="mx-auto max-w-2xl mb-12 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
         <div className="grid grid-cols-2 gap-y-10 gap-x-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-8">
           {data.map((image) => (
             <BlurImage key={image.id} image={image} />
