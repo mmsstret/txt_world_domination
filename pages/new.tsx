@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React, { useState, useEffect, useContext } from "react";
 import Header from "../components/header/header";
+import Footer from "../components/footer";
 import { userInfoContext } from "../context/userInfoContext";
 import useSWR from "swr";
 import BlurImage from "../components/common/BlurImage"
@@ -38,6 +39,7 @@ export default function App() {
             })}
           </div>
         </div>
+        <Footer/>
       </div>
   );
 
@@ -61,6 +63,7 @@ export default function App() {
       <button className="fixed right-0 bottom-0" onClick={() => {window.scrollTo({top: 0, behavior: 'smooth'})}}>
         <ArrowUpIcon className="w-12 h-12 bg-gray-400 text-white rounded-full p-3 m-12" />
       </button>
+      <Footer/>
     </div>
   );
 }
