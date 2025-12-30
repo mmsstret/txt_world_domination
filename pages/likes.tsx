@@ -39,11 +39,8 @@ export default function App() {
     var images: any[] = [];
 
     data.map((i) => {
-        console.log(i["image"])
         images.push(i["image"])
     })
-
-    console.log(images)
 
     return (
     <div>
