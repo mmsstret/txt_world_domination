@@ -10,7 +10,7 @@ const getDailyRank = async (req: NextApiRequest, res: NextApiResponse) => {
   const filter = `("all","${r18 && "r18"}","${r18g && "r18g"}")`;
 
   const { data, error } = await supabaseClient
-    .from("images")
+    .from("artworks")
     .select(`*, author: user_id(name, avatar_url, uid), likes: likes(id, user_id)`)
     .order("daily_point", { ascending: false })
     .filter("age_limit", "in", filter)
